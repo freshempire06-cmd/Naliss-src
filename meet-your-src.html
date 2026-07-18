@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet Your SRC — NALISS KWASU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20261f;
+    --paper:#f7f3e9;
+    --paper-2:#efe8d6;
+    --green-deep:#0f3d22;
+    --green:#1f6b3a;
+    --green-soft:#dfe9e0;
+    --gold:#c9962f;
+    --card-line:#c9c0a4;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px;}
+
+  /* Header / stamp */
+  header{
+    background:var(--green-deep);
+    color:var(--paper);
+    padding:44px 20px 36px;
+    position:relative;
+    overflow:hidden;
+  }
+  header .wrap{position:relative;z-index:2;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block;}
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(32px,7vw,46px);
+    line-height:1.04;
+    margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  header p.lede{
+    font-size:16px;
+    max-width:52ch;
+    color:#dfe9e0;
+    margin:0;
+  }
+  .stampmark{
+    position:absolute;
+    right:-30px;
+    top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:120px;
+    color:rgba(255,255,255,0.045);
+    font-weight:600;
+    z-index:1;
+    pointer-events:none;
+    user-select:none;
+  }
+
+  /* Section labels */
+  .section-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin:52px 0 6px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .section-label .num{color:var(--gold);}
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:24px;
+    margin:0 0 18px;
+    color:var(--green-deep);
+  }
+  .section-sub{color:#5b5a4d;font-size:14.5px;margin:-10px 0 20px;max-width:56ch;}
+
+  /* Catalog card */
+  .card{
+    background:var(--paper-2);
+    border:1px solid var(--card-line);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    margin-bottom:12px;
+    position:relative;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .card .callno{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--green);
+    position:absolute;
+    top:12px;
+    right:14px;
+    letter-spacing:.05em;
+  }
+  .avatar{
+    width:52px;height:52px;flex:0 0 52px;
+    border-radius:50%;
+    background:var(--green-deep);
+    color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:18px;
+    border:2px solid var(--gold);
+  }
+  .card .info{padding-right:70px;}
+  .card .role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--green-deep);
+    margin-bottom:2px;
+    font-weight:600;
+  }
+  .card .name{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:600;
+    margin:0 0 4px;
+  }
+  .card .level{
+    font-size:13px;
+    color:#5b5a4d;
+  }
+  .card .contact{
+    margin-top:8px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .card .contact a{
+    font-size:12.5px;
+    color:var(--green-deep);
+    text-decoration:none;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:1px;
+  }
+
+  .level-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .level-block h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 10px;
+    border-bottom:1px dashed var(--card-line);
+    padding-bottom:8px;
+  }
+
+  /* Feedback form */
+  .formcard{
+    background:var(--green-deep);
+    color:var(--paper);
+    border-radius:var(--radius);
+    padding:28px 22px 24px;
+  }
+  .formcard .section-title{color:var(--paper);}
+  .formcard .section-sub{color:#c7d3c9;}
+  .formwrap{
+    margin-top:18px;
+    background:var(--paper);
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid #2a5a3c;
+  }
+  .formwrap iframe{
+    width:100%;
+    height:800px;
+    border:none;
+    display:block;
+  }
+  .note{
+    font-size:12.5px;
+    color:#c7d3c9;
+    margin-top:10px;
+  }
+  .note a{color:var(--gold);}
+  footer{
+    text-align:center;
+    padding:30px 20px 10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:#8a8874;
+  }
+
+  @media(min-width:600px){
+    .level-grid{grid-template-columns:1fr 1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="stampmark">SRC</div>
+  <div class="wrap">
+    <div class="eyebrow">National Association of LIS Students · KWASU Chapter</div>
+    <h1>Meet Your&nbsp;SRC</h1>
+    <p class="lede">Nine Honourables represent every level in the department. This is who they are, what they do, and how to reach them — directly.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="section-label"><span class="num">01</span> Who runs the House</div>
+  <p class="section-title">Principal Officers</p>
+  <p class="section-sub">These four keep sittings running and speak for the House between meetings.</p>
+
+  <div id="officers"></div>
+
+  <div class="section-label"><span class="num">02</span> Your level, your voice</div>
+  <p class="section-title">Level Representatives</p>
+  <p class="section-sub">Each level elects three Honourables to carry concerns from that level into the House.</p>
+
+  <div class="level-grid" id="reps"></div>
+
+  <div class="section-label"><span class="num">03</span> Speak up</div>
+  <div class="formcard">
+    <p class="section-title" style="margin-bottom:4px;">Reach the House</p>
+    <p class="section-sub">Complaints, questions, or ideas — this goes straight to your Honourables. No login needed.</p>
+
+    <div class="formwrap">
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLScz0p_aQwS4VcMEvjFO6Rc3D9560JwMfTI4bYNHFzc9SsbVEA/viewform?embedded=true"
+        loading="lazy">Loading…</iframe>
+    </div>
+
+    <p class="note">Form not loading? <a href="https://forms.gle/fSmWSXoxATqSR6996" target="_blank" rel="noopener">Open it directly in a new tab →</a></p>
+    <p class="note">This is a suggestion channel, not an emergency line — for urgent matters, contact an Honourable directly above.</p>
+  </div>
+
+</div>
+
+<footer>NALISS SRC · Information for Advancement</footer>
+
+<script>
+  // ---- EDIT THIS SECTION with real names/contacts ----
+  const OFFICERS = [
+    { role: "Speaker", name: "[Speaker Name]", level: "300L", initials: "SP", callno: "SRC 22.1", whatsapp: "" },
+    { role: "Deputy Speaker", name: "[Deputy Speaker Name]", level: "200L", initials: "DS", callno: "SRC 22.2", whatsapp: "" },
+    { role: "Clerk", name: "[Clerk Name]", level: "300L", initials: "CL", callno: "SRC 22.3", whatsapp: "" },
+    { role: "Chief Whip", name: "[Chief Whip Name]", level: "100L", initials: "CW", callno: "SRC 22.4", whatsapp: "" },
+  ];
+
+  const REPS = {
+    "200 Level": [
+      { name: "[Rep Name]", initials: "R1" },
+      { name: "[Rep Name]", initials: "R2" },
+      { name: "[Rep Name]", initials: "R3" },
+    ],
+    "300 Level": [
+      { name: "[Rep Name]", initials: "R1" },
+      { name: "[Rep Name]", initials: "R2" },
+      { name: "[Rep Name]", initials: "R3" },
+    ],
+    "400 Level": [
+      { name: "[Rep Name]", initials: "R1" },
+      { name: "[Rep Name]", initials: "R2" },
+      { name: "[Rep Name]", initials: "R3" },
+    ],
+  };
+  // ---- END EDIT SECTION ----
+
+  const officersEl = document.getElementById('officers');
+  OFFICERS.forEach(o => {
+    const contact = o.whatsapp
+      ? `<div class="contact"><a href="https://wa.me/${o.whatsapp}" target="_blank" rel="noopener">Message on WhatsApp →</a></div>`
+      : '';
+    officersEl.innerHTML += `
+      <div class="card">
+        <span class="callno">${o.callno}</span>
+        <div class="avatar">${o.initials}</div>
+        <div class="info">
+          <div class="role">${o.role}</div>
+          <p class="name">${o.name}</p>
+          <div class="level">${o.level}</div>
+          ${contact}
+        </div>
+      </div>`;
+  });
+
+  const repsEl = document.getElementById('reps');
+  Object.entries(REPS).forEach(([level, list]) => {
+    let block = `<div class="level-block"><h3>${level}</h3>`;
+    list.forEach(r => {
+      block += `
+        <div class="card" style="padding:12px 14px;">
+          <div class="avatar" style="width:38px;height:38px;flex-basis:38px;font-size:14px;">${r.initials}</div>
+          <div class="info" style="padding-right:0;">
+            <p class="name" style="font-size:15px;">${r.name}</p>
+          </div>
+        </div>`;
+    });
+    block += `</div>`;
+    repsEl.innerHTML += block;
+  });
+
+</script>
+
+</body>
+</html>
